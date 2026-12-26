@@ -88,9 +88,9 @@ ClusterLabelPredict.nonconjugate <- function(dpobj, newData) {
 
   pointsPerCluster <- dpobj$pointsPerCluster
 
-  componentIndexes <- numeric(length(newData))
+  componentIndexes <- numeric(nrow(newData))
 
-  for (i in seq_along(newData)) {
+  for (i in seq_len(nrow(newData))) {
 
     aux <- PriorDraw(mdobj, m)
 

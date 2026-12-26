@@ -3,6 +3,7 @@
 * Updated GitHub Actions
 * Fixed ggplot deprecation
 * Added some missing tests
+* Fixed `ClusterLabelPredict` and `ChangeObservations` failing for multivariate data with non-conjugate mixtures, such as `DirichletProcessMvnormal2`
 
 # dirichletprocess 0.4.2
 

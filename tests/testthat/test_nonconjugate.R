@@ -66,3 +66,18 @@ test_that("Dirichlet Nonconjugate Cluster Predict", {
 })
 
 
+
+test_that("Cluster labels are predicted for multivariate data", {
+  set.seed(1)
+  y <- matrix(rnorm(20), ncol = 2)
+  dpobj <- DirichletProcessMvnormal2(y)
+  newData <- rbind(c(-1, -1), c(0, 0), c(1, 1))
+
+  pred <- ClusterLabelPredict(dpobj, newData)
+  expect_length(pred$componentIndexes, nrow(newData))
+  expect_equal(sum(pred$pointsPerCluster), nrow(y) + nrow(newData))
+  expect_equal(dim(pred$clusterParams$mu)[3], pred$numLabels)
+
+  changed <- ChangeObservations(dpobj, newData)
+  expect_equal(sum(changed$pointsPerCluster), nrow(newData))
+})
